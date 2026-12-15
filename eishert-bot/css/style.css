@@ -126,7 +126,7 @@ img, svg { display: block; max-width: 100%; }
   height: 100%; width: 0;
   background: linear-gradient(90deg, var(--gold-dark), var(--gold));
   border-radius: 99px;
-  animation: loadBar 2.2s ease .6s forwards;
+  animation: loadBar .9s ease .2s forwards;
 }
 
 .splash-status {
