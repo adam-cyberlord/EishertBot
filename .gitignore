@@ -1,0 +1,55 @@
+# ============================================================
+# EISHERT BOT — .gitignore
+# NEVER commit secrets, credentials or local runtime files.
+# ============================================================
+
+# --- Environment / secrets ---
+backend/.env
+.env
+*.env
+!backend/.env.example
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+.eggs/
+*.whl
+
+# --- Virtual environments ---
+backend/.venv/
+.venv/
+venv/
+env/
+
+# --- Uploaded files (user data, not code) ---
+backend/uploads/pdfs/*.pdf
+backend/uploads/pdfs/*/
+
+# --- Logs ---
+backend/logs/*.log
+*.log
+
+# --- Database local files ---
+*.db
+*.sqlite3
+
+# --- OS ---
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# --- IDE ---
+.vscode/settings.json
+.idea/
+*.swp
+*.swo
+
+# --- Node (if any tooling is added later) ---
+node_modules/
+npm-debug.log*
