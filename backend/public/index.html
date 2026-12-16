@@ -1,0 +1,1310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EISHERT BOT — Intelligent Trading. Disciplined Decisions.</title>
+  <meta name="description" content="EISHERT BOT — AI-powered cryptocurrency trading and financial management platform." />
+  <link rel="icon" type="image/svg+xml" href="assets/app-icon.svg" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════════════════
+     SPLASH SCREEN
+══════════════════════════════════════════════════════════ -->
+<div id="splash-screen">
+  <img src="assets/logo.svg" alt="EISHERT BOT" class="splash-logo" />
+  <div class="splash-title">EISHERT BOT</div>
+  <div class="splash-tagline">Intelligent Trading. Disciplined Decisions.</div>
+  <div class="splash-loader"><div class="splash-loader-bar"></div></div>
+  <div class="splash-status">Initialising systems…</div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     AUTH SCREEN
+══════════════════════════════════════════════════════════ -->
+<div id="auth-screen">
+  <div class="auth-container">
+
+    <!-- LOGIN -->
+    <div id="login-view" class="auth-card active" style="">
+      <div class="auth-logo"><img src="assets/logo.svg" alt="EISHERT BOT" /></div>
+      <div class="auth-title">Welcome Back</div>
+      <div class="auth-subtitle">Sign in to your EISHERT BOT account</div>
+
+      <div id="login-error" style="display:none; padding:10px 14px; background:var(--red-dim); border:1px solid var(--red); border-radius:var(--radius-md); color:var(--red); font-size:.85rem; margin-bottom:14px;"></div>
+
+      <form class="auth-form" id="login-form" novalidate>
+        <div class="form-group">
+          <label for="login-email">Email Address</label>
+          <div class="input-wrap">
+            <input type="email" id="login-email" placeholder="you@example.com" autocomplete="email" />
+            <span class="input-icon">✉</span>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="login-password">Password</label>
+          <div class="input-wrap">
+            <input type="password" id="login-password" placeholder="Enter your password" autocomplete="current-password" />
+            <span class="input-icon toggle-password" data-target="login-password" role="button" tabindex="0">👁</span>
+          </div>
+        </div>
+        <div class="form-row">
+          <label class="checkbox-wrap">
+            <input type="checkbox" /> Remember me
+          </label>
+          <a href="#" class="auth-link forgot-password-link">Forgot password?</a>
+        </div>
+        <button type="submit" class="btn-auth">Sign In</button>
+        <div class="auth-divider">or</div>
+        <div class="auth-switch">
+          Don't have an account?
+          <a href="#" class="auth-link switch-to-register"> Create account</a>
+        </div>
+      </form>
+      <div style="margin-top:16px; text-align:center;">
+        <div class="demo-badge" style="display:inline-flex;">⚡ Demo Mode — enter any email & password to continue</div>
+      </div>
+    </div>
+
+    <!-- REGISTER -->
+    <div id="register-view" class="auth-card" style="display:none;">
+      <div class="auth-logo"><img src="assets/logo.svg" alt="EISHERT BOT" /></div>
+      <div class="auth-title">Create Account</div>
+      <div class="auth-subtitle">Join EISHERT BOT — AI-powered trading</div>
+
+      <div id="reg-error" style="display:none; padding:10px 14px; background:var(--red-dim); border:1px solid var(--red); border-radius:var(--radius-md); color:var(--red); font-size:.85rem; margin-bottom:14px;"></div>
+
+      <form class="auth-form" id="register-form" novalidate>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="reg-fname">First Name</label>
+            <div class="input-wrap"><input type="text" id="reg-fname" placeholder="First name" /></div>
+          </div>
+          <div class="form-group">
+            <label for="reg-lname">Last Name</label>
+            <div class="input-wrap"><input type="text" id="reg-lname" placeholder="Last name" /></div>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="reg-email">Email Address</label>
+          <div class="input-wrap">
+            <input type="email" id="reg-email" placeholder="you@example.com" />
+            <span class="input-icon">✉</span>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="reg-password">Password</label>
+          <div class="input-wrap">
+            <input type="password" id="reg-password" placeholder="Create a strong password" />
+            <span class="input-icon toggle-password" data-target="reg-password" role="button" tabindex="0">👁</span>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="reg-confirm">Confirm Password</label>
+          <div class="input-wrap">
+            <input type="password" id="reg-confirm" placeholder="Repeat your password" />
+            <span class="input-icon toggle-password" data-target="reg-confirm" role="button" tabindex="0">👁</span>
+          </div>
+        </div>
+        <button type="submit" class="btn-auth">Create Account</button>
+        <div class="auth-switch" style="margin-top:16px;">
+          Already have an account?
+          <a href="#" class="auth-link switch-to-login"> Sign in</a>
+        </div>
+      </form>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     APP SHELL
+══════════════════════════════════════════════════════════ -->
+<div id="app-shell">
+
+  <!-- Mobile sidebar overlay -->
+  <div id="sidebar-overlay"></div>
+
+  <!-- ── SIDEBAR ──────────────────────────────────────────── -->
+  <aside id="sidebar">
+    <div class="sidebar-header">
+      <img src="assets/logo.svg" alt="EISHERT BOT" class="sidebar-logo-full" />
+      <img src="assets/app-icon.svg" alt="E" class="sidebar-logo-icon" />
+      <button class="sidebar-toggle" id="sidebar-toggle-btn" title="Collapse sidebar">◀</button>
+    </div>
+
+    <nav class="sidebar-nav" id="sidebar-nav" role="navigation" aria-label="Main navigation">
+      <!-- Populated by navigation.js -->
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="user-info">
+        <div class="user-avatar" id="sidebar-user-avatar">A</div>
+        <div class="user-details">
+          <div class="user-name" id="sidebar-user-name">Alex Eishert</div>
+          <div class="user-role" id="sidebar-user-role">Pro Trader</div>
+        </div>
+      </div>
+      <button id="logout-btn" class="btn btn-ghost btn-sm w-full" style="margin-top:10px; justify-content:flex-start; gap:8px;">
+        🚪 <span class="nav-label">Sign Out</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- ── MAIN CONTENT ─────────────────────────────────────── -->
+  <div id="main-content">
+
+    <!-- TOP BAR -->
+    <header id="topbar">
+      <div class="topbar-left">
+        <button id="mobile-menu-btn" aria-label="Open menu">☰</button>
+        <div class="topbar-search">
+          <span class="icon">🔍</span>
+          <input type="text" placeholder="Search markets, trades…" aria-label="Global search" />
+        </div>
+      </div>
+      <div class="topbar-right">
+        <div id="topbar-bot-pill" class="bot-status-pill running">
+          <span class="status-dot pulse"></span> Bot Running
+        </div>
+        <button class="topbar-icon-btn" id="notif-btn" aria-label="Notifications">
+          🔔
+          <span class="notif-badge" id="notif-count">2</span>
+        </button>
+        <button class="topbar-icon-btn" aria-label="Help">❓</button>
+      </div>
+    </header>
+
+    <!-- NOTIFICATION PANEL -->
+    <aside id="notification-panel" role="complementary" aria-label="Notifications">
+      <div class="notif-panel-header">
+        <div class="notif-panel-title">🔔 Notifications</div>
+        <button class="notif-panel-close" id="notif-panel-close">✕</button>
+      </div>
+      <div class="notif-list" id="notif-list"></div>
+    </aside>
+
+    <!-- PAGE CONTENT -->
+    <main id="page-content">
+
+      <!-- ════════════════════════════════════════════════════
+           1. DASHBOARD
+      ════════════════════════════════════════════════════ -->
+      <section id="page-dashboard" class="page-section">
+        <div class="page-header">
+          <div>
+            <div class="page-title">Dashboard</div>
+            <div class="page-subtitle">Your trading command centre</div>
+          </div>
+          <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+            <div class="demo-badge">⚡ Simulated Data</div>
+            <span style="font-size:.82rem; color:var(--text-muted);" id="dash-live-time"></span>
+          </div>
+        </div>
+
+        <!-- Bot Control Bar -->
+        <div class="bot-control-bar" id="dash-bot-status-card">
+          <div class="bot-control-info">
+            <div class="bot-control-title">🤖 EISHERT BOT</div>
+            <div class="bot-control-subtitle">AI Autonomous Trading — Spot Market</div>
+          </div>
+          <div id="dash-bot-status-text"></div>
+          <div class="bot-controls">
+            <button class="btn-start-bot" id="btn-start-bot">▶ Start Bot</button>
+            <button class="btn-stop-bot" id="btn-stop-bot" style="display:none;">⏹ Stop Bot</button>
+          </div>
+        </div>
+
+        <!-- Account Stats -->
+        <div class="stat-grid" style="margin-top:20px;">
+          <div class="stat-card">
+            <div class="stat-label">Total Equity</div>
+            <div class="stat-value" id="dash-equity">—</div>
+            <div class="stat-change up">▲ +3.2% this week</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Available Balance</div>
+            <div class="stat-value" id="dash-available">—</div>
+            <div class="stat-change neutral">Ready to trade</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Invested</div>
+            <div class="stat-value" id="dash-invested">—</div>
+            <div class="stat-change neutral" id="dash-active-pos-label">— positions open</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Net P&L</div>
+            <div class="stat-value text-green" id="dash-net-pnl">—</div>
+            <div class="stat-change up" id="dash-unrealised-label">Unrealised: —</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Total Profit</div>
+            <div class="stat-value text-green" id="dash-profit">—</div>
+            <div class="stat-change up">Realised</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Total Loss</div>
+            <div class="stat-value text-red" id="dash-loss">—</div>
+            <div class="stat-change down">Realised</div>
+          </div>
+        </div>
+
+        <div class="dashboard-grid">
+          <!-- Equity Chart -->
+          <div class="card dashboard-col-span-2">
+            <div class="card-header">
+              <div class="card-title"><div class="card-title-icon gold">📈</div> Account Equity (30 Days)</div>
+              <div class="demo-badge">Simulated</div>
+            </div>
+            <canvas id="equity-chart" style="width:100%;height:160px;display:block;"></canvas>
+          </div>
+
+          <!-- AI Overview -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title"><div class="card-title-icon gold">🤖</div> AI Overview</div>
+            </div>
+            <div class="info-row"><span class="info-row-label">Analysis Status</span><span class="info-row-value" id="dash-ai-status">—</span></div>
+            <div class="info-row"><span class="info-row-label">Research Status</span><span class="info-row-value" id="dash-ai-research">—</span></div>
+            <div class="info-row"><span class="info-row-label">Current Signal</span><span id="dash-ai-signal"></span></div>
+            <div class="info-row"><span class="info-row-label">Last Update</span><span class="info-row-value" id="dash-ai-last-update">—</span></div>
+            <div class="info-row"><span class="info-row-label">Next Research</span><span class="info-row-value" id="dash-ai-next">—</span></div>
+          </div>
+
+          <!-- Trading Overview -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title"><div class="card-title-icon green">📊</div> Today's Trading</div>
+            </div>
+            <div class="info-row"><span class="info-row-label">Trades Executed</span><span class="info-row-value" id="dash-trades-today">—</span></div>
+            <div class="info-row"><span class="info-row-label">Winning Trades</span><span class="info-row-value text-green" id="dash-win-today">—</span></div>
+            <div class="info-row"><span class="info-row-label">Losing Trades</span><span class="info-row-value text-red" id="dash-loss-today">—</span></div>
+            <div class="info-row"><span class="info-row-label">Win Rate</span><span class="info-row-value text-gold" id="dash-win-rate">—</span></div>
+            <div style="margin-top:8px;">
+              <div class="progress-bar"><div class="progress-fill green" id="win-rate-bar" style="width:0%"></div></div>
+            </div>
+            <div class="info-row" style="margin-top:8px;"><span class="info-row-label">Active Positions</span><span class="info-row-value" id="dash-active-pos">—</span></div>
+            <div class="info-row"><span class="info-row-label">Max Daily Trades</span><span class="info-row-value" id="dash-max-trades">—</span></div>
+          </div>
+
+          <!-- Market Prices -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title"><div class="card-title-icon blue">🌐</div> Market Overview</div>
+              <button class="btn btn-ghost btn-sm" onclick="Navigation.navigateTo('market-scanner')">View All</button>
+            </div>
+            <div id="dash-market-prices"></div>
+          </div>
+
+          <!-- P&L Chart -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title"><div class="card-title-icon gold">💰</div> Monthly P&L</div>
+              <div style="display:flex;gap:8px;font-size:.76rem;">
+                <span style="color:var(--green);">■ Profit</span>
+                <span style="color:var(--red);">■ Loss</span>
+              </div>
+            </div>
+            <canvas id="pnl-chart" style="width:100%;height:140px;display:block;"></canvas>
+          </div>
+
+          <!-- Activity Feed -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title"><div class="card-title-icon blue">⚡</div> Activity Feed</div>
+            </div>
+            <div class="activity-feed" id="dash-activity-feed"></div>
+          </div>
+
+          <!-- Recent Trades -->
+          <div class="card dashboard-col-span-2">
+            <div class="card-header">
+              <div class="card-title"><div class="card-title-icon green">🗂</div> Recent Trades</div>
+              <button class="btn btn-outline btn-sm" onclick="Navigation.navigateTo('trade-history')">Full History</button>
+            </div>
+            <div class="table-wrapper">
+              <table class="data-table">
+                <thead><tr>
+                  <th>Pair</th><th>Side</th><th>Entry</th><th>P&L</th><th>Mode</th><th>Date</th>
+                </tr></thead>
+                <tbody id="dash-recent-trades"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ════════════════════════════════════════════════════
+           2. AI TRADING
+      ════════════════════════════════════════════════════ -->
+      <section id="page-ai-trading" class="page-section">
+        <div class="page-header">
+          <div><div class="page-title">🤖 AI Trading</div><div class="page-subtitle">Autonomous research, analysis and trade execution</div></div>
+          <div class="demo-badge">⚡ Simulated — No live trading</div>
+        </div>
+
+        <div class="grid-2" style="margin-bottom:20px;">
+          <!-- AI Status Card -->
+          <div class="card card-gold">
+            <div class="card-header">
+              <div class="card-title"><div class="card-title-icon gold">🤖</div> AI Trading Status</div>
+              <div id="ai-bot-status"></div>
+            </div>
+            <div class="info-row"><span class="info-row-label">Exchange</span><span class="info-row-value" id="ai-exchange">—</span></div>
+            <div class="info-row"><span class="info-row-label">Market</span><span class="info-row-value" id="ai-market">—</span></div>
+            <div class="info-row"><span class="info-row-label">Mode</span><span class="info-row-value" id="ai-mode">—</span></div>
+            <div class="info-row"><span class="info-row-label">Max Trades / Day</span><span class="info-row-value" id="ai-max-trades">—</span></div>
+            <div class="info-row"><span class="info-row-label">Available Balance</span><span class="info-row-value text-gold" id="ai-available-balance">—</span></div>
+          </div>
+
+          <!-- Today's Stats -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title"><div class="card-title-icon green">📊</div> Today's Performance</div>
+            </div>
+            <div class="info-row"><span class="info-row-label">Trades Today</span><span class="info-row-value" id="ai-trades-today">—</span></div>
+            <div class="info-row"><span class="info-row-label">Wins</span><span class="info-row-value text-green" id="ai-win-today">—</span></div>
+            <div class="info-row"><span class="info-row-label">Losses</span><span class="info-row-value text-red" id="ai-loss-today">—</span></div>
+            <div class="info-row"><span class="info-row-label">Win Rate</span><span class="info-row-value text-gold" id="ai-win-rate">—</span></div>
+            <div class="info-row"><span class="info-row-label">Last Research</span><span class="info-row-value" id="ai-last-research">—</span></div>
+            <div class="info-row"><span class="info-row-label">Next Research</span><span class="info-row-value" id="ai-next-research">—</span></div>
+            <div class="info-row"><span class="info-row-label">Active Strategy</span><span class="info-row-value text-gold" id="ai-active-strategy">—</span></div>
+            <div class="info-row"><span class="info-row-label">Analysis</span><span class="info-row-value" id="ai-analysis-status">—</span></div>
+          </div>
+        </div>
+
+        <!-- AI Decisions -->
+        <div class="card" style="margin-bottom:20px;">
+          <div class="card-header">
+            <div class="card-title"><div class="card-title-icon gold">🧠</div> AI Decisions</div>
+            <div class="demo-badge">Simulated Analysis</div>
+          </div>
+          <div id="ai-decisions-list" class="ai-decision-panel"></div>
+        </div>
+
+        <!-- Research Activity -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title"><div class="card-title-icon blue">🔬</div> Autonomous Research Activity</div>
+            <div class="demo-badge">Not connected to internet</div>
+          </div>
+          <div id="ai-research-feed"></div>
+        </div>
+      </section>
+
+      <!-- ════════════════════════════════════════════════════
+           3. MANUAL TRADING
+      ════════════════════════════════════════════════════ -->
+      <section id="page-manual-trading" class="page-section">
+        <div class="page-header">
+          <div><div class="page-title">📊 Manual Trading</div><div class="page-subtitle">Place buy and sell orders independently of the AI</div></div>
+          <div class="demo-badge">⚡ Simulated Orders</div>
+        </div>
+
+        <div class="trading-layout">
+          <!-- Order Panel -->
+          <div class="order-panel">
+            <div class="order-panel-title">📝 Place Order</div>
+
+            <div class="form-group">
+              <label class="form-label">Select Pair</label>
+              <select class="form-control" id="manual-coin-select"></select>
+            </div>
+
+            <!-- Price display -->
+            <div class="price-display">
+              <span class="price-display-label">Market Price</span>
+              <span class="price-display-value" id="manual-current-price">—</span>
+              <span class="price-display-change text-green" id="manual-price-change">—</span>
+            </div>
+
+            <!-- Buy/Sell -->
+            <div class="buysell-switch">
+              <button class="buysell-btn buy active" data-side="buy">BUY</button>
+              <button class="buysell-btn sell" data-side="sell">SELL</button>
+            </div>
+
+            <!-- Order Type -->
+            <div class="order-type-tabs">
+              <button class="order-type-tab active" data-type="market">Market</button>
+              <button class="order-type-tab" data-type="limit">Limit</button>
+            </div>
+
+            <!-- Limit price (hidden by default) -->
+            <div class="form-group" id="limit-price-row" style="display:none;">
+              <label class="form-label">Limit Price (USDT)</label>
+              <input type="number" class="form-control" id="manual-limit-price" placeholder="Enter limit price" />
+            </div>
+
+            <!-- Amount -->
+            <div class="form-group">
+              <label class="form-label">Amount</label>
+              <input type="number" class="form-control" id="manual-amount" placeholder="0.00000" step="0.00001" />
+            </div>
+
+            <!-- Quick % -->
+            <div style="display:flex; gap:6px; margin-bottom:14px;">
+              <button class="btn btn-outline btn-sm pct-btn" data-pct="25">25%</button>
+              <button class="btn btn-outline btn-sm pct-btn" data-pct="50">50%</button>
+              <button class="btn btn-outline btn-sm pct-btn" data-pct="75">75%</button>
+              <button class="btn btn-outline btn-sm pct-btn" data-pct="100">100%</button>
+            </div>
+
+            <!-- Summary -->
+            <div class="order-summary">
+              <div class="info-row"><span class="info-row-label">Price</span><span class="info-row-value" id="manual-price-display">—</span></div>
+              <div class="info-row"><span class="info-row-label">Est. Total</span><span class="info-row-value" id="manual-est-total">—</span></div>
+              <div class="info-row"><span class="info-row-label">Trading Fee (0.1%)</span><span class="info-row-value text-muted" id="manual-est-fee">—</span></div>
+              <div class="info-row"><span class="info-row-label">Net Total</span><span class="info-row-value text-gold" id="manual-net-total">—</span></div>
+            </div>
+
+            <div class="info-row" style="margin-top:8px;">
+              <span class="info-row-label">Available</span>
+              <span class="info-row-value text-gold" id="manual-balance">—</span>
+            </div>
+
+            <button class="order-submit-btn buy" id="manual-submit-btn">Buy BTC</button>
+            <div class="demo-badge" style="margin-top:10px; justify-content:center;">⚡ SIMULATED — No real order placed</div>
+          </div>
+
+          <!-- Recent Manual Orders -->
+          <div>
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title"><div class="card-title-icon green">📋</div> Recent Manual Orders</div>
+              </div>
+              <div class="table-wrapper">
+                <table class="data-table">
+                  <thead><tr>
+                    <th>Pair</th><th>Side</th><th>Type</th><th>Entry</th><th>Amount</th><th>P&L</th><th>Date</th><th>Status</th>
+                  </tr></thead>
+                  <tbody id="manual-orders-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ════════════════════════════════════════════════════
+           4. MARKET SCANNER
+      ════════════════════════════════════════════════════ -->
+      <section id="page-market-scanner" class="page-section">
+        <div class="page-header">
+          <div><div class="page-title">🔍 Market Scanner</div><div class="page-subtitle">Screen cryptocurrency markets with live Bybit data</div></div>
+          <div style="display:flex;align-items:center;gap:10px;">
+            <span id="scanner-live-status" style="font-size:.78rem;color:var(--text-muted);">Loading…</span>
+            <button class="btn btn-outline btn-sm" onclick="Market.refreshScanner()">🔄 Refresh</button>
+          </div>
+        </div>
+
+        <!-- Toolbar -->
+        <div class="scanner-toolbar">
+          <div class="scanner-search">
+            <span>🔍</span>
+            <input type="text" id="scanner-search-input" placeholder="Search coin or symbol…" />
+          </div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button class="filter-chip scanner-filter-chip active" data-trend="all">All</button>
+            <button class="filter-chip scanner-filter-chip" data-trend="up">📈 Uptrend</button>
+            <button class="filter-chip scanner-filter-chip" data-trend="down">📉 Downtrend</button>
+            <button class="filter-chip scanner-filter-chip" data-trend="flat">➡ Flat</button>
+          </div>
+        </div>
+
+        <div class="table-wrapper">
+          <table class="data-table">
+            <thead><tr>
+              <th style="width:36px;"></th>
+              <th class="scanner-th" data-sort="name">Coin ↕</th>
+              <th class="scanner-th" data-sort="price">Price ↕</th>
+              <th class="scanner-th" data-sort="change">24h % ↕</th>
+              <th class="scanner-th hide-mobile" data-sort="volume">Volume ↕</th>
+              <th class="scanner-th hide-mobile" data-sort="trend">Trend ↕</th>
+              <th class="hide-mobile">Volatility</th>
+              <th class="hide-mobile">Liquidity</th>
+              <th>AI Signal</th>
+              <th></th>
+            </tr></thead>
+            <tbody id="scanner-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ════════════════════════════════════════════════════
+           5. CANDLESTICK INTELLIGENCE
+      ════════════════════════════════════════════════════ -->
+      <section id="page-candlestick" class="page-section">
+        <div class="page-header">
+          <div><div class="page-title">📈 Candlestick Intelligence</div><div class="page-subtitle">Pattern recognition and technical analysis</div></div>
+          <div class="demo-badge">⚡ Simulated Chart Data</div>
+        </div>
+
+        <div class="candle-layout">
+          <!-- Main Chart -->
+          <div>
+            <div class="candle-chart-wrapper">
+              <div class="candle-chart-header">
+                <select class="form-control" id="candle-symbol-select" style="width:140px;"></select>
+                <span id="candle-symbol-label" class="fw-700" style="font-size:1rem;">ETH/USDT</span>
+                <span class="candle-price-big text-primary" id="candle-price-big">—</span>
+                <span class="stat-change up" id="candle-price-change">—</span>
+                <div class="chart-toolbar" style="margin-left:auto; margin-bottom:0;">
+                  <button class="timeframe-btn" data-tf="1m">1m</button>
+                  <button class="timeframe-btn" data-tf="5m">5m</button>
+                  <button class="timeframe-btn" data-tf="15m">15m</button>
+                  <button class="timeframe-btn" data-tf="1h">1H</button>
+                  <button class="timeframe-btn active" data-tf="4h">4H</button>
+                  <button class="timeframe-btn" data-tf="1d">1D</button>
+                  <button class="timeframe-btn" data-tf="1w">1W</button>
+                </div>
+              </div>
+              <div id="tv-chart-wrap" style="display:none; margin-bottom:12px;">
+                <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+                  <div style="font-size:.86rem;font-weight:600;">📈 TradingView Interactive Chart <span class="badge badge-blue" style="font-size:.68rem;">Official embed</span></div>
+                  <button class="btn btn-outline btn-sm" id="tv-close-btn">Use EISHERT chart</button>
+                </div>
+                <div id="tv-chart-container" style="height:420px;border:1px solid var(--border);border-radius:var(--radius-md);overflow:hidden;"></div>
+                <div id="tv-source-note" style="font-size:.74rem;color:var(--text-muted);margin-top:6px;">
+                  TradingView chart embed is provided by TradingView's official widget service. Numeric indicator values on this page are computed by EISHERT BOT from exchange market data.
+                </div>
+              </div>
+              <div style="display:flex;justify-content:flex-end;margin-bottom:6px;">
+                <button class="btn btn-outline btn-sm" id="tv-open-btn" title="TradingView interactive chart (official embed)">📈 TradingView Chart</button>
+              </div>
+              <canvas id="candlestick-canvas"></canvas>
+              <div class="indicator-row">
+                <div class="indicator-chip"><span class="indicator-chip-label">RSI(14)</span><span class="indicator-chip-value" id="ind-rsi">—</span></div>
+                <div class="indicator-chip"><span class="indicator-chip-label">MACD</span><span class="indicator-chip-value" id="ind-macd">—</span></div>
+                <div class="indicator-chip"><span class="indicator-chip-label">MA(20)</span><span class="indicator-chip-value text-gold" id="ind-ma20">—</span></div>
+                <div class="indicator-chip"><span class="indicator-chip-label">MA(50)</span><span class="indicator-chip-value text-blue" style="color:var(--blue-accent)" id="ind-ma50">—</span></div>
+                <div class="indicator-chip"><span class="indicator-chip-label">Support</span><span class="indicator-chip-value text-green" id="ind-support">—</span></div>
+                <div class="indicator-chip"><span class="indicator-chip-label">Resistance</span><span class="indicator-chip-value text-red" id="ind-resist">—</span></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pattern Sidebar -->
+          <div class="candle-side-panel">
+            <div class="card" style="margin-bottom:16px;">
+              <div class="card-header">
+                <div class="card-title"><div class="card-title-icon gold">🕯</div> Pattern Detection</div>
+              </div>
+              <div id="pattern-list"></div>
+              <div class="demo-badge mt-16">📊 AI Pattern Analysis — Simulated</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ════════════════════════════════════════════════════
+           6. STRATEGY LABORATORY
+      ════════════════════════════════════════════════════ -->
+      <section id="page-strategy-lab" class="page-section">
+        <div class="page-header">
+          <div><div class="page-title">🧪 Strategy Laboratory</div><div class="page-subtitle">Inspect, compare and select trading strategies</div></div>
+          <div class="demo-badge">📊 Backtested — Historical results only</div>
+        </div>
+        <div class="grid-auto" id="strategy-grid"></div>
+      </section>
+
+      <!-- ════════════════════════════════════════════════════
+           7. KNOWLEDGE CENTRE
+      ════════════════════════════════════════════════════ -->
+      <section id="page-knowledge" class="page-section">
+        <div class="page-header">
+          <div><div class="page-title">📚 Knowledge Centre</div><div class="page-subtitle">Upload PDF materials for the AI to study</div></div>
+          <div class="demo-badge">📄 PDF extraction requires backend (Prompt 2)</div>
+        </div>
+
+        <!-- Stats -->
+        <div class="stat-grid" style="margin-bottom:20px;">
+          <div class="stat-card"><div class="stat-label">Total Documents</div><div class="stat-value" id="kc-total-docs">—</div></div>
+          <div class="stat-card"><div class="stat-label">Processed</div><div class="stat-value text-green" id="kc-processed-docs">—</div></div>
+          <div class="stat-card"><div class="stat-label">Insights Extracted</div><div class="stat-value text-gold" id="kc-total-insights">—</div></div>
+          <div class="stat-card"><div class="stat-label">Total Pages</div><div class="stat-value" id="kc-total-pages">—</div></div>
+        </div>
+
+        <!-- Upload Zone -->
+        <div class="upload-zone" id="upload-zone" role="button" tabindex="0" aria-label="Upload PDF">
+          <div class="upload-zone-icon">📄</div>
+          <div class="upload-zone-text">Drag & drop PDF files here, or click to browse</div>
+          <div class="upload-zone-hint">Supported format: PDF only · Max 50 MB per file</div>
+          <input type="file" id="pdf-file-input" accept=".pdf" multiple style="display:none;" />
+        </div>
+
+        <div class="knowledge-layout" style="margin-top:20px;">
+          <!-- Document List -->
+          <div>
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title"><div class="card-title-icon red">📄</div> Documents</div>
+              </div>
+              <div id="doc-list" class="doc-list"></div>
+            </div>
+          </div>
+
+          <!-- Detail + Insights -->
+          <div>
+            <div class="card" style="margin-bottom:16px;">
+              <div id="doc-detail-panel">
+                <div class="empty-state">
+                  <div class="empty-state-icon">📄</div>
+                  <div class="empty-state-title">Select a document</div>
+                  <div class="empty-state-text">Click a document on the left to view its details and extracted knowledge.</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title"><div class="card-title-icon gold">💡</div> Knowledge Insights</div>
+              </div>
+              <div id="knowledge-insights"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ════════════════════════════════════════════════════
+           8. EISHERT PAYMENTS
+      ════════════════════════════════════════════════════ -->
+      <section id="page-payments" class="page-section">
+        <div class="page-header">
+          <div><div class="page-title">💳 Eishert Payments</div><div class="page-subtitle">Manage your USDT wallet and payments</div></div>
+          <div class="demo-badge">⚡ Simulated — No real payments</div>
+        </div>
+
+        <div class="payments-layout">
+          <div>
+            <!-- Wallet Card -->
+            <div class="wallet-balance-card" style="margin-bottom:20px;">
+              <div class="wallet-balance-label">Total Wallet Balance</div>
+              <div class="wallet-balance-amount" id="pay-total-balance">—</div>
+              <div class="wallet-balance-usdt" id="pay-usdt-balance">—</div>
+              <div style="margin-top:12px; display:flex; gap:12px; flex-wrap:wrap;">
+                <div>
+                  <div style="font-size:.72rem;color:var(--text-muted);">Available</div>
+                  <div style="font-weight:700;" id="pay-available">—</div>
+                </div>
+                <div>
+                  <div style="font-size:.72rem;color:var(--text-muted);">Network</div>
+                  <div style="font-weight:700;" id="pay-network">—</div>
+                </div>
+                <div style="flex:1; min-width:200px;">
+                  <div style="font-size:.72rem;color:var(--text-muted);">Address</div>
+                  <div style="font-weight:600;font-size:.82rem;font-family:monospace;word-break:break-all;" id="pay-address">—</div>
+                </div>
+              </div>
+              <!-- Payment Actions -->
+              <div class="payment-action-grid">
+                <button class="payment-action-btn" id="pay-btn-receive"><span class="icon">📥</span>Receive</button>
+                <button class="payment-action-btn" id="pay-btn-send"><span class="icon">📤</span>Send</button>
+                <button class="payment-action-btn" id="pay-btn-request"><span class="icon">📋</span>Request</button>
+                <button class="payment-action-btn" id="pay-btn-transfer"><span class="icon">↔</span>Transfer</button>
+                <button class="payment-action-btn" id="pay-btn-pay-person"><span class="icon">👤</span>Pay Person</button>
+                <button class="payment-action-btn" id="pay-btn-pay-business"><span class="icon">🏢</span>Pay Business</button>
+                <button class="payment-action-btn" id="pay-btn-scan"><span class="icon">📷</span>Scan QR</button>
+                <button class="payment-action-btn" id="pay-btn-history"><span class="icon">📜</span>History</button>
+              </div>
+            </div>
+
+            <!-- Transaction History -->
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title"><div class="card-title-icon blue">📜</div> Transaction History</div>
+              </div>
+              <div class="table-wrapper">
+                <table class="data-table">
+                  <thead><tr>
+                    <th>Ref</th><th>Type</th><th>Amount</th><th class="hide-mobile">Fee</th><th>Status</th><th class="hide-mobile">Note</th><th>Date</th><th></th>
+                  </tr></thead>
+                  <tbody id="pay-tx-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right column info -->
+          <div>
+            <div class="card card-gold">
+              <div class="card-header"><div class="card-title"><div class="card-title-icon gold">ℹ</div> About Payments</div></div>
+              <p style="font-size:.86rem;color:var(--text-secondary);line-height:1.7;">
+                Eishert Payments allows you to send, receive and manage USDT directly within the platform.
+              </p>
+              <div style="margin-top:14px;">
+                <div class="info-row"><span class="info-row-label">Currency</span><span class="info-row-value">USDT</span></div>
+                <div class="info-row"><span class="info-row-label">Networks</span><span class="info-row-value">TRC-20, ERC-20, BEP-20</span></div>
+                <div class="info-row"><span class="info-row-label">Integration</span><span class="info-row-value text-muted">Prompt 3</span></div>
+              </div>
+              <div class="demo-badge mt-16">⚡ No real payment gateway connected</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+           10. RISK MANAGEMENT
+      ════════════════════════════════════════════════════ -->
+      <section id="page-risk" class="page-section">
+        <div class="page-header">
+          <div><div class="page-title">🛡️ Risk Management</div><div class="page-subtitle">Configure and monitor your trading risk parameters</div></div>
+          <button class="btn btn-primary" id="risk-save-btn">💾 Save Settings</button>
+        </div>
+
+        <!-- Warnings -->
+        <div id="risk-warnings" style="margin-bottom:20px;"></div>
+
+        <!-- Current Status -->
+        <div class="stat-grid" style="margin-bottom:20px;">
+          <div class="stat-card">
+            <div class="stat-label">Current Exposure</div>
+            <div class="stat-value text-gold" id="risk-current-exposure">—</div>
+            <div class="progress-bar" style="margin-top:8px;"><div class="progress-fill gold" id="risk-exposure-bar" style="width:0%"></div></div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Daily Loss Used</div>
+            <div class="stat-value text-red" id="risk-daily-used">—</div>
+            <div class="progress-bar" style="margin-top:8px;"><div class="progress-fill red" id="risk-daily-bar" style="width:0%"></div></div>
+          </div>
+          <div class="stat-card"><div class="stat-label">Active Positions</div><div class="stat-value">2</div></div>
+          <div class="stat-card"><div class="stat-label">Bot Status</div><div class="stat-value text-green" style="font-size:1rem;">Running</div></div>
+        </div>
+
+        <!-- Risk Parameters -->
+        <div class="risk-grid">
+          <div class="risk-param-card">
+            <div class="risk-param-label">Risk Per Trade (%)</div>
+            <input type="number" class="form-control" id="risk-per-trade" step="0.1" min="0.1" max="10" />
+          </div>
+          <div class="risk-param-card">
+            <div class="risk-param-label">Daily Loss Limit (%)</div>
+            <input type="number" class="form-control" id="risk-daily-loss" step="0.5" min="1" max="20" />
+          </div>
+          <div class="risk-param-card">
+            <div class="risk-param-label">Max Drawdown (%)</div>
+            <input type="number" class="form-control" id="risk-max-drawdown" step="1" min="5" max="50" />
+          </div>
+          <div class="risk-param-card">
+            <div class="risk-param-label">Max Open Positions</div>
+            <input type="number" class="form-control" id="risk-max-positions" min="1" max="10" />
+          </div>
+          <div class="risk-param-card">
+            <div class="risk-param-label">Max Daily Trades</div>
+            <input type="number" class="form-control" id="risk-max-daily" min="1" max="20" />
+          </div>
+          <div class="risk-param-card">
+            <div class="risk-param-label">Max Total Exposure (%)</div>
+            <input type="number" class="form-control" id="risk-max-exposure" step="1" min="10" max="100" />
+          </div>
+          <div class="risk-param-card">
+            <div class="risk-param-label">Default Stop-Loss (%)</div>
+            <input type="number" class="form-control" id="risk-stop-loss" step="0.1" min="0.5" max="10" />
+          </div>
+          <div class="risk-param-card">
+            <div class="risk-param-label">Default Take-Profit (%)</div>
+            <input type="number" class="form-control" id="risk-take-profit" step="0.1" min="0.5" max="20" />
+          </div>
+          <div class="risk-param-card">
+            <div class="risk-param-label">Fee Allowance (%)</div>
+            <input type="number" class="form-control" id="risk-fee-allowance" step="0.01" min="0.01" max="1" />
+          </div>
+          <div class="risk-param-card">
+            <div class="risk-param-label">Slippage Allowance (%)</div>
+            <input type="number" class="form-control" id="risk-slippage" step="0.05" min="0.05" max="2" />
+          </div>
+        </div>
+      </section>
+
+      <!-- ════════════════════════════════════════════════════
+           11. TRADE HISTORY
+      ════════════════════════════════════════════════════ -->
+      <section id="page-trade-history" class="page-section">
+        <div class="page-header">
+          <div><div class="page-title">🗂️ Trade History</div><div class="page-subtitle">Complete record of all executed trades</div></div>
+        </div>
+
+        <div class="filter-bar">
+          <button class="filter-chip trade-filter-chip active" data-filter="all">All Trades</button>
+          <button class="filter-chip trade-filter-chip" data-filter="ai">AI Trades</button>
+          <button class="filter-chip trade-filter-chip" data-filter="manual">Manual</button>
+          <button class="filter-chip trade-filter-chip" data-filter="win">Winning</button>
+          <button class="filter-chip trade-filter-chip" data-filter="loss">Losing</button>
+          <button class="filter-chip trade-filter-chip" data-filter="open">Open</button>
+          <button class="filter-chip trade-filter-chip" data-filter="closed">Closed</button>
+        </div>
+
+        <div class="table-wrapper">
+          <table class="data-table">
+            <thead><tr>
+              <th>ID</th><th>Pair</th><th>Side</th><th>Mode</th><th>Entry</th>
+              <th class="hide-mobile">Exit</th><th class="hide-mobile">Amount</th>
+              <th class="hide-mobile">Fees</th><th>P&L</th><th class="hide-mobile">Date</th>
+            </tr></thead>
+            <tbody id="history-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ════════════════════════════════════════════════════
+           12. AI REPORTS
+      ════════════════════════════════════════════════════ -->
+      <section id="page-reports" class="page-section">
+        <div class="page-header">
+          <div><div class="page-title">📋 AI Reports</div><div class="page-subtitle">Daily, weekly and monthly performance reports</div></div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button class="btn btn-outline btn-sm report-period-btn active">Daily</button>
+            <button class="btn btn-outline btn-sm report-period-btn">Weekly</button>
+            <button class="btn btn-outline btn-sm report-period-btn">Monthly</button>
+          </div>
+        </div>
+
+        <div class="report-card">
+          <div class="report-card-header">
+            <div class="report-card-title">📊 Performance Summary — 14 Dec 2026</div>
+            <div class="demo-badge">Simulated Report</div>
+          </div>
+          <div class="report-card-body">
+            <div class="report-metric-row">
+              <div class="report-metric"><div class="report-metric-label">Trades Executed</div><div class="report-metric-value" id="rep-trades">—</div></div>
+              <div class="report-metric"><div class="report-metric-label">Total Profit</div><div class="report-metric-value text-green" id="rep-profit">—</div></div>
+              <div class="report-metric"><div class="report-metric-label">Total Loss</div><div class="report-metric-value text-red" id="rep-loss">—</div></div>
+              <div class="report-metric"><div class="report-metric-label">Fees Paid</div><div class="report-metric-value text-muted" id="rep-fees">—</div></div>
+              <div class="report-metric"><div class="report-metric-label">Net Performance</div><div class="report-metric-value" id="rep-net">—</div></div>
+              <div class="report-metric"><div class="report-metric-label">Win Rate</div><div class="report-metric-value text-gold" id="rep-winrate">—</div></div>
+              <div class="report-metric"><div class="report-metric-label">Research Done</div><div class="report-metric-value" id="rep-research">—</div></div>
+            </div>
+            <div style="margin-bottom:14px;">
+              <div style="font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--text-muted);margin-bottom:8px;">Market Conditions</div>
+              <div style="font-size:.88rem;color:var(--text-secondary);" id="rep-market-conditions">—</div>
+            </div>
+            <canvas id="report-equity-canvas" class="pnl-chart-canvas" style="margin-bottom:14px;"></canvas>
+            <div>
+              <div style="font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--text-muted);margin-bottom:8px;">💡 Recommendations</div>
+              <div id="rep-recommendations"></div>
+            </div>
+            <div style="margin-top:14px;">
+              <div style="font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--text-muted);margin-bottom:8px;">⚠️ Identified Mistakes</div>
+              <div id="rep-mistakes"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ════════════════════════════════════════════════════
+           13. SETTINGS
+      ════════════════════════════════════════════════════ -->
+      <section id="page-settings" class="page-section">
+        <div class="page-header">
+          <div><div class="page-title">⚙️ Settings</div><div class="page-subtitle">Manage your account, exchange and preferences</div></div>
+        </div>
+
+        <div class="settings-layout">
+          <!-- Settings Nav -->
+          <div>
+            <nav class="settings-nav">
+              <div class="settings-nav-item active" data-panel="account">👤 Account</div>
+              <div class="settings-nav-item" data-panel="exchange">🔗 Exchange</div>
+              <div class="settings-nav-item" data-panel="ai">🤖 AI Settings</div>
+              <div class="settings-nav-item" data-panel="trading">📊 Trading</div>
+              <div class="settings-nav-item" data-panel="api-keys">🔑 API Keys</div>
+              <div class="settings-nav-item" data-panel="appearance">🎨 Appearance</div>
+              <div class="settings-nav-item" data-panel="security">🔒 Security</div>
+            </nav>
+          </div>
+
+          <!-- Settings Panels -->
+          <div>
+            <!-- Account -->
+            <div class="settings-panel active" id="set-panel-account">
+              <div class="settings-section-title">Account Information</div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label">Full Name</label>
+                  <input type="text" class="form-control" id="set-name" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Account Tier</label>
+                  <input type="text" class="form-control" id="set-tier" readonly style="opacity:.6;" />
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Email Address</label>
+                <input type="email" class="form-control" id="set-email" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Member Since</label>
+                <input type="text" class="form-control" id="set-join-date" readonly style="opacity:.6;" />
+              </div>
+              <button class="btn btn-primary settings-save-btn">💾 Save Changes</button>
+
+              <hr class="section-divider" />
+              <div class="settings-section-title">Change Password</div>
+              <div class="form-group"><label class="form-label">Current Password</label><input type="password" class="form-control" placeholder="Enter current password" /></div>
+              <div class="form-group"><label class="form-label">New Password</label><input type="password" class="form-control" placeholder="Enter new password" /></div>
+              <div class="form-group"><label class="form-label">Confirm New Password</label><input type="password" class="form-control" placeholder="Repeat new password" /></div>
+              <button class="btn btn-outline" id="set-change-password">Update Password</button>
+            </div>
+
+            <!-- Exchange -->
+            <div class="settings-panel" id="set-panel-exchange">
+              <div class="settings-section-title">Exchange Connection</div>
+              <p style="font-size:.88rem;color:var(--text-muted);margin-bottom:16px;">
+                Configure your Bybit API credentials in the <strong>🔑 API Keys</strong> tab.
+                Your exchange connection status is shown below.
+              </p>
+              <div id="set-exchange-status-row" class="api-status-row">
+                <div class="api-status-dot" id="set-exchange-dot"></div>
+                <div>
+                  <div style="font-size:.88rem;font-weight:600;" id="set-exchange-label">Checking…</div>
+                  <div style="font-size:.78rem;color:var(--text-muted);" id="set-exchange-detail">Loading exchange status.</div>
+                </div>
+              </div>
+              <div style="padding:12px 14px;background:var(--gold-dim);border:1px solid var(--border-gold);border-radius:var(--radius-md);font-size:.84rem;color:var(--gold);margin-top:16px;">
+                ⚠️ Bybit API key must have <strong>Read + Spot Trading</strong> permissions only.
+                <strong>Never enable Withdrawal permission</strong> on the trading key.
+              </div>
+              <button class="btn btn-outline" id="set-disconnect-exchange" style="margin-top:16px;">Disconnect Exchange</button>
+            </div>
+
+            <!-- AI Settings -->
+            <div class="settings-panel" id="set-panel-ai">
+              <div class="settings-section-title">AI Configuration</div>
+              <div class="form-group">
+                <label class="form-label">AI Model</label>
+                <select class="form-control">
+                  <option>EISHERT AI v1 (Default)</option>
+                  <option disabled>EISHERT AI v2 (Coming — Prompt 2)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Research Frequency</label>
+                <select class="form-control">
+                  <option>Every 15 minutes</option>
+                  <option>Every 30 minutes</option>
+                  <option selected>Every 1 hour</option>
+                  <option>Every 4 hours</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Analysis Timeframe</label>
+                <select class="form-control">
+                  <option>1H + 4H</option>
+                  <option selected>4H + 1D</option>
+                  <option>1D + 1W</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Preferred Markets</label>
+                <select class="form-control" multiple style="height:100px;">
+                  <option selected>BTC/USDT</option><option selected>ETH/USDT</option>
+                  <option selected>SOL/USDT</option><option>BNB/USDT</option>
+                  <option>LINK/USDT</option><option>AVAX/USDT</option>
+                </select>
+              </div>
+              <label class="toggle-wrap" style="margin-bottom:12px;">
+                <label class="toggle"><input type="checkbox" checked /><div class="toggle-track"></div><div class="toggle-thumb"></div></label>
+                Enable trade notifications
+              </label>
+              <label class="toggle-wrap">
+                <label class="toggle"><input type="checkbox" checked /><div class="toggle-track"></div><div class="toggle-thumb"></div></label>
+                Enable research alerts
+              </label>
+              <button class="btn btn-primary settings-save-btn" style="margin-top:16px;">💾 Save AI Settings</button>
+            </div>
+
+            <!-- ══ API Keys & Integrations ══════════════════════ -->
+            <div class="settings-panel" id="set-panel-api-keys">
+              <div class="settings-section-title">API Keys &amp; Integrations</div>
+              <p style="font-size:.86rem;color:var(--text-muted);margin-bottom:20px;">
+                Configure external service credentials. Keys are encrypted before storage and
+                never returned through the API. Only the last 4 characters are displayed.
+              </p>
+
+              <!-- System Health -->
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;">
+                <div style="font-size:.92rem;font-weight:600;">System Status</div>
+                <button class="btn btn-sm btn-outline" id="btn-check-health">🔄 Check All</button>
+              </div>
+              <div id="api-health-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:24px;">
+                <div class="api-health-card" id="hc-database"><span class="hc-dot"></span><span class="hc-label">Database</span></div>
+                <div class="api-health-card" id="hc-redis"><span class="hc-dot"></span><span class="hc-label">Redis</span></div>
+                <div class="api-health-card" id="hc-openai"><span class="hc-dot"></span><span class="hc-label">OpenAI</span></div>
+                <div class="api-health-card" id="hc-bybit"><span class="hc-dot"></span><span class="hc-label">Bybit</span></div>
+              </div>
+
+              <hr class="section-divider" />
+
+              <!-- OpenAI -->
+              <div class="settings-section-title" style="margin-top:0;">AI Providers — OpenAI</div>
+              <div id="openai-status-row" class="api-status-row" style="margin-bottom:14px;">
+                <div class="api-status-dot" id="openai-status-dot"></div>
+                <div>
+                  <div style="font-size:.88rem;font-weight:600;" id="openai-status-label">Checking…</div>
+                  <div style="font-size:.78rem;color:var(--text-muted);" id="openai-status-detail">Loading…</div>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">OpenAI API Key</label>
+                <div class="input-group">
+                  <input type="password" class="form-control" id="openai-key-input" placeholder="sk-…" autocomplete="off" />
+                  <button class="btn btn-sm btn-outline input-addon" data-toggle-target="openai-key-input">👁</button>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Model</label>
+                <select class="form-control" id="openai-model-select">
+                  <option value="gpt-4o">GPT-4o (Recommended)</option>
+                  <option value="gpt-4-turbo">GPT-4 Turbo</option>
+                  <option value="gpt-3.5-turbo">GPT-3.5 Turbo</option>
+                </select>
+              </div>
+              <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                <button class="btn btn-primary" id="btn-save-openai">💾 Save OpenAI Key</button>
+                <button class="btn btn-outline" id="btn-test-openai">🔌 Test Connection</button>
+                <button class="btn btn-danger btn-sm" id="btn-delete-openai" style="margin-left:auto;">🗑 Remove</button>
+              </div>
+              <div id="openai-feedback" class="settings-feedback" style="display:none;margin-top:10px;"></div>
+
+              <hr class="section-divider" />
+
+              <!-- Bybit -->
+              <div class="settings-section-title" style="margin-top:0;">Cryptocurrency Exchanges — Bybit</div>
+              <div id="bybit-status-row" class="api-status-row" style="margin-bottom:14px;">
+                <div class="api-status-dot" id="bybit-status-dot"></div>
+                <div>
+                  <div style="font-size:.88rem;font-weight:600;" id="bybit-status-label">Checking…</div>
+                  <div style="font-size:.78rem;color:var(--text-muted);" id="bybit-status-detail">Loading…</div>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Bybit API Key</label>
+                <div class="input-group">
+                  <input type="password" class="form-control" id="bybit-key-input" placeholder="Enter API Key" autocomplete="off" />
+                  <button class="btn btn-sm btn-outline input-addon" data-toggle-target="bybit-key-input">👁</button>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Bybit API Secret</label>
+                <div class="input-group">
+                  <input type="password" class="form-control" id="bybit-secret-input" placeholder="Enter API Secret" autocomplete="off" />
+                  <button class="btn btn-sm btn-outline input-addon" data-toggle-target="bybit-secret-input">👁</button>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Environment</label>
+                <select class="form-control" id="bybit-env-select">
+                  <option value="testnet" selected>Testnet (Recommended for testing)</option>
+                  <option value="mainnet">Mainnet (Real money)</option>
+                </select>
+              </div>
+              <div style="padding:10px 14px;background:var(--gold-dim);border:1px solid var(--border-gold);border-radius:var(--radius-sm);font-size:.82rem;color:var(--gold);margin-bottom:14px;">
+                ⚠️ <strong>Required permissions:</strong> Read + Spot Trading only.<br>
+                <strong>Never enable Withdrawal</strong> on the trading key. Secret is encrypted before storage and never returned.
+              </div>
+              <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                <button class="btn btn-primary" id="btn-save-bybit">💾 Save Bybit Credentials</button>
+                <button class="btn btn-outline" id="btn-test-bybit">🔌 Test Connection</button>
+                <button class="btn btn-danger btn-sm" id="btn-delete-bybit" style="margin-left:auto;">🗑 Disconnect</button>
+              </div>
+              <div id="bybit-feedback" class="settings-feedback" style="display:none;margin-top:10px;"></div>
+
+              <hr class="section-divider" />
+
+              <!-- Other integrations -->
+              <!-- ── Market Analysis & Data Providers: TradingView ── -->
+              <div class="settings-section-title" style="margin-top:0;">Market Analysis &amp; Data Providers — TradingView</div>
+              <div id="tv-status-row" class="api-status-row" style="margin-bottom:14px;">
+                <div class="api-status-dot" id="tv-status-dot"></div>
+                <div>
+                  <div style="font-size:.88rem;font-weight:600;" id="tv-status-label">Checking…</div>
+                  <div style="font-size:.78rem;color:var(--text-muted);" id="tv-status-detail">Loading…</div>
+                </div>
+              </div>
+
+              <div style="padding:12px 14px;background:var(--bg-input);border:1px solid var(--border);border-radius:var(--radius-md);font-size:.82rem;color:var(--text-secondary);margin-bottom:14px;">
+                <strong>How this integration authenticates.</strong>
+                TradingView's official embed widgets are free and require <strong>no API key</strong> —
+                charts are served directly by TradingView. TradingView does <strong>not</strong> offer a public
+                market-data or indicator-values API; its REST API is reserved for brokers joining the TradingView
+                platform. The optional self-hosted Charting/Advanced Charts library requires TradingView's signed
+                licence agreement. Because no credential exists, this page intentionally shows no key fields.
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Interactive TradingView charts in Candlestick Intelligence</label>
+                <select class="form-control" id="tv-embed-select">
+                  <option value="enabled" selected>Enabled — embed official TradingView charts</option>
+                  <option value="disabled">Disabled — use EISHERT BOT's internal chart engine only</option>
+                </select>
+              </div>
+
+              <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                <button class="btn btn-primary" id="btn-save-tv">💾 Save Configuration</button>
+                <button class="btn btn-outline" id="btn-test-tv">🔌 Test Availability</button>
+                <button class="btn btn-danger btn-sm" id="btn-delete-tv" style="margin-left:auto;">🗑 Reset</button>
+              </div>
+              <div id="tv-feedback" class="settings-feedback" style="display:none;margin-top:10px;"></div>
+
+              <div style="margin-top:14px;font-size:.78rem;color:var(--text-muted);">
+                <div>Documentation:
+                  <a href="https://www.tradingview.com/widgets/" target="_blank" rel="noopener">TradingView Widgets</a> ·
+                  <a href="https://www.tradingview.com/charting-library-docs/latest/getting_started/quick-start/" target="_blank" rel="noopener">Charting Library (licence required)</a> ·
+                  <a href="https://www.tradingview.com/support/solutions/43000474413/" target="_blank" rel="noopener">API availability clarification</a>
+                </div>
+                <div id="tv-last-update" style="margin-top:6px;">Last successful data update: —</div>
+              </div>
+
+              <hr class="section-divider" />
+
+              <!-- ── All integrations by category ─────────────────── -->
+              <div class="settings-section-title" style="margin-top:0;">All Integrations by Category</div>
+              <div id="integrations-categories" style="display:flex;flex-direction:column;gap:18px;"></div>
+            </div>
+
+            <!-- Trading Settings -->
+            <div class="settings-panel" id="set-panel-trading">
+              <div class="settings-section-title">Trading Configuration</div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label">Trading Mode</label>
+                  <select class="form-control"><option>Spot Trading</option><option disabled>Futures (Not available)</option></select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Max Daily Trades</label>
+                  <input type="number" class="form-control" value="5" min="1" max="20" />
+                </div>
+              </div>
+              <label class="toggle-wrap" style="margin-bottom:12px;">
+                <label class="toggle"><input type="checkbox" checked /><div class="toggle-track"></div><div class="toggle-thumb"></div></label>
+                Enable AI automated trading
+              </label>
+              <label class="toggle-wrap" style="margin-bottom:12px;">
+                <label class="toggle"><input type="checkbox" checked /><div class="toggle-track"></div><div class="toggle-thumb"></div></label>
+                Enable manual trading
+              </label>
+              <label class="toggle-wrap">
+                <label class="toggle"><input type="checkbox" /><div class="toggle-track"></div><div class="toggle-thumb"></div></label>
+                Require confirmation for each trade
+              </label>
+              <button class="btn btn-primary settings-save-btn" style="margin-top:16px;">💾 Save Trading Settings</button>
+            </div>
+
+            <!-- Appearance -->
+            <div class="settings-panel" id="set-panel-appearance">
+              <div class="settings-section-title">Interface Theme</div>
+              <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                <button class="theme-btn active" data-theme="dark">🌙 Dark (Default)</button>
+                <button class="theme-btn" data-theme="light">☀️ Light</button>
+                <button class="theme-btn" data-theme="system">💻 System</button>
+              </div>
+            </div>
+
+            <!-- Security -->
+            <div class="settings-panel" id="set-panel-security">
+              <div class="settings-section-title">Two-Factor Authentication</div>
+              <label class="toggle-wrap" style="margin-bottom:16px;">
+                <label class="toggle"><input type="checkbox" id="set-2fa-toggle" /><div class="toggle-track"></div><div class="toggle-thumb"></div></label>
+                Enable 2FA (Authenticator App)
+              </label>
+
+              <hr class="section-divider" />
+              <div class="settings-section-title">Session Management</div>
+              <div class="api-status-row">
+                <div class="api-status-dot connected"></div>
+                <div>
+                  <div style="font-size:.88rem;font-weight:600;">Current Session — Active</div>
+                  <div style="font-size:.78rem;color:var(--text-muted);">This device · Started today</div>
+                </div>
+              </div>
+              <button class="btn btn-danger btn-sm" style="margin-top:12px;">Revoke All Other Sessions</button>
+
+              <hr class="section-divider" />
+              <div class="settings-section-title">PIN Lock</div>
+              <div class="form-group"><label class="form-label">Set PIN (6 digits)</label><input type="password" class="form-control" placeholder="••••••" maxlength="6" /></div>
+              <button class="btn btn-outline settings-save-btn">Set PIN</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main><!-- end #page-content -->
+  </div><!-- end #main-content -->
+</div><!-- end #app-shell -->
+
+<!-- ══════════════════════════════════════════════════════════
+     GLOBAL MODAL
+══════════════════════════════════════════════════════════ -->
+<div class="modal-overlay" id="modal-overlay" role="dialog" aria-modal="true">
+  <div class="modal-box">
+    <div class="modal-header">
+      <div class="modal-title" id="modal-title"></div>
+      <button class="modal-close" id="modal-close-btn" aria-label="Close">✕</button>
+    </div>
+    <div class="modal-body" id="modal-body"></div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" id="modal-cancel">Cancel</button>
+      <button class="btn btn-primary" id="modal-confirm">Confirm</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     TOAST CONTAINER
+══════════════════════════════════════════════════════════ -->
+<div id="toast-container" aria-live="polite"></div>
+
+<!-- ══════════════════════════════════════════════════════════
+     SCRIPTS — load order matters
+══════════════════════════════════════════════════════════ -->
+<script src="js/api.js?v=5"></script>
+<script src="js/demo-data.js?v=5"></script>
+<script src="js/navigation.js?v=5"></script>
+<script src="js/dashboard.js?v=5"></script>
+<script src="js/trading.js?v=5"></script>
+<script src="js/market.js?v=5"></script>
+<script src="js/knowledge.js?v=5"></script>
+<script src="js/payments.js?v=5"></script>
+<script src="js/reports.js?v=5"></script>
+<script src="js/settings.js?v=5"></script>
+<script src="js/app.js?v=5"></script>
+
+<script>
+  /* ── Live clock in topbar ──────────────────────────────── */
+  function updateClock() {
+    const el = document.getElementById('dash-live-time');
+    if (el) el.textContent = new Date().toLocaleString('en-GB', {
+      weekday:'short', day:'2-digit', month:'short', year:'numeric',
+      hour:'2-digit', minute:'2-digit'
+    });
+  }
+  setInterval(updateClock, 1000);
+  updateClock();
+
+  /* ── Auth view switching helper (inline) ───────────────── */
+  document.addEventListener('DOMContentLoaded', () => {
+    const loginView = document.getElementById('login-view');
+    const regView   = document.getElementById('register-view');
+    document.querySelectorAll('.switch-to-register').forEach(el => {
+      el.addEventListener('click', e => {
+        e.preventDefault();
+        loginView.style.display = 'none';
+        regView.style.display   = 'block';
+      });
+    });
+    document.querySelectorAll('.switch-to-login').forEach(el => {
+      el.addEventListener('click', e => {
+        e.preventDefault();
+        regView.style.display   = 'none';
+        loginView.style.display = 'block';
+      });
+    });
+  });
+</script>
+
+</body>
+</html>

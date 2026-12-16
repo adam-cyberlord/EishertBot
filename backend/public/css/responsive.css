@@ -1,0 +1,220 @@
+/* ============================================================
+   EISHERT BOT — responsive.css
+   Breakpoints: tablet (1024px), small-tablet (768px), mobile (480px)
+   ============================================================ */
+
+/* ── 1280px — large desktop adjustments ──────────────────── */
+@media (max-width: 1280px) {
+  .dashboard-grid { grid-template-columns: 1fr 1fr; }
+  .dashboard-col-span-3 { grid-column: span 2; }
+  .bot-control-bar { grid-column: span 2; }
+
+  .candle-layout { grid-template-columns: 1fr 280px; }
+  .trading-layout { grid-template-columns: 340px 1fr; }
+  .payments-layout { grid-template-columns: 1fr 320px; }
+  .knowledge-layout { grid-template-columns: 280px 1fr; }
+  .settings-layout { grid-template-columns: 190px 1fr; }
+}
+
+/* ── 1024px — tablet landscape ────────────────────────────── */
+@media (max-width: 1024px) {
+  :root { --sidebar-w: 220px; }
+
+  .grid-3 { grid-template-columns: 1fr 1fr; }
+  .grid-4 { grid-template-columns: 1fr 1fr; }
+
+  .dashboard-grid { grid-template-columns: 1fr 1fr; }
+
+  .candle-layout {
+    grid-template-columns: 1fr;
+  }
+  .candle-side-panel { order: -1; }
+
+  .trading-layout { grid-template-columns: 1fr; }
+  .order-panel { max-width: 480px; }
+
+  .payments-layout { grid-template-columns: 1fr; }
+  .payment-action-grid { grid-template-columns: repeat(4, 1fr); }
+
+  .knowledge-layout { grid-template-columns: 1fr; }
+  .doc-list { flex-direction: row; flex-wrap: wrap; }
+  .doc-item { width: calc(50% - 4px); }
+
+  .settings-layout { grid-template-columns: 1fr; }
+  .settings-nav {
+    flex-direction: row; flex-wrap: wrap; gap: 4px;
+    margin-bottom: 16px;
+  }
+  .settings-nav-item { padding: 8px 14px; border-left: none; border-bottom: 2px solid transparent; }
+  .settings-nav-item.active { border-left: none; border-bottom-color: var(--gold); }
+
+  .strategy-metrics { grid-template-columns: 1fr 1fr 1fr; }
+}
+
+/* ── 768px — tablet portrait / small tablet ───────────────── */
+@media (max-width: 768px) {
+  :root {
+    --topbar-h: 56px;
+  }
+
+  /* Show mobile menu button, hide desktop sidebar */
+  #mobile-menu-btn { display: flex !important; }
+
+  #sidebar {
+    transform: translateX(-100%);
+    width: var(--sidebar-w) !important;
+    z-index: 300;
+    box-shadow: 4px 0 24px rgba(0,0,0,.5);
+  }
+
+  #sidebar.mobile-open {
+    transform: translateX(0);
+  }
+
+  /* Overlay when sidebar open on mobile */
+  #sidebar-overlay {
+    display: none;
+    position: fixed; inset: 0; z-index: 290;
+    background: rgba(0,0,0,.55);
+  }
+  #sidebar-overlay.visible { display: block; }
+
+  #main-content {
+    margin-left: 0 !important;
+  }
+
+  #page-content { padding: 16px; }
+
+  /* Dashboard */
+  .dashboard-grid { grid-template-columns: 1fr; }
+  .dashboard-col-span-2 { grid-column: span 1; }
+  .bot-control-bar { grid-column: span 1; flex-direction: column; align-items: flex-start; }
+
+  /* Stats */
+  .stat-grid { grid-template-columns: 1fr 1fr; }
+
+  /* Grids */
+  .grid-2 { grid-template-columns: 1fr; }
+  .grid-3 { grid-template-columns: 1fr; }
+  .grid-4 { grid-template-columns: 1fr 1fr; }
+
+  /* Topbar search */
+  .topbar-search { display: none; }
+
+  /* Tables */
+  .data-table { font-size: .8rem; }
+  .data-table th, .data-table td { padding: 10px 10px; }
+
+  /* Cards */
+  .analysis-grid { grid-template-columns: 1fr; }
+
+  /* Payment actions */
+  .payment-action-grid { grid-template-columns: repeat(4, 1fr); }
+
+  /* Trading */
+  .trading-layout { grid-template-columns: 1fr; }
+  .order-panel { max-width: 100%; }
+
+  /* Candle */
+  .candle-layout { grid-template-columns: 1fr; }
+
+  /* Knowledge */
+  .doc-item { width: 100%; }
+
+  /* Modal */
+  .modal-box { padding: 24px 20px; }
+
+  /* Settings */
+  .settings-layout { grid-template-columns: 1fr; }
+  .settings-nav { flex-direction: row; flex-wrap: wrap; }
+
+  /* Risk grid */
+  .risk-grid { grid-template-columns: 1fr 1fr; }
+
+  /* Report metrics */
+  .report-metric-row { grid-template-columns: 1fr 1fr; }
+
+  /* Auth */
+  .auth-card { padding: 28px 22px; }
+}
+
+/* ── 480px — mobile phones ─────────────────────────────────── */
+@media (max-width: 480px) {
+  html { font-size: 14px; }
+
+  #page-content { padding: 12px; }
+
+  .page-title { font-size: 1.25rem; }
+
+  /* Stat grid: single column */
+  .stat-grid { grid-template-columns: 1fr; }
+
+  /* Grids: single column */
+  .grid-4 { grid-template-columns: 1fr 1fr; }
+  .analysis-grid { grid-template-columns: 1fr; }
+
+  /* Payment actions: 2 columns on small phones */
+  .payment-action-grid { grid-template-columns: 1fr 1fr; gap: 8px; }
+
+  /* P2P offer */
+  .p2p-offer-card { flex-direction: column; align-items: flex-start; }
+  .p2p-price { text-align: left; }
+
+  /* Tab bars: scroll */
+  .tab-bar { overflow-x: auto; }
+
+  /* Risk grid */
+  .risk-grid { grid-template-columns: 1fr; }
+
+  /* Topbar: compact */
+  #topbar { padding: 0 14px; gap: 10px; }
+
+  .bot-controls { flex-wrap: wrap; gap: 8px; }
+
+  /* Scanner toolbar */
+  .scanner-toolbar { flex-direction: column; align-items: stretch; }
+  .scanner-search { max-width: 100%; }
+
+  /* Modal */
+  .modal-box { padding: 20px 16px; border-radius: var(--radius-lg); }
+  .modal-footer { flex-direction: column; }
+  .modal-footer .btn { width: 100%; }
+
+  /* Auth */
+  .auth-card { padding: 24px 18px; border-radius: var(--radius-lg); }
+  .auth-container { padding: 14px; }
+  .form-row { grid-template-columns: 1fr; }
+
+  /* Notification panel */
+  #notification-panel { width: 100%; }
+
+  /* Toast */
+  #toast-container { left: 12px; right: 12px; bottom: 16px; }
+  .toast { min-width: auto; }
+
+  /* Report metrics */
+  .report-metric-row { grid-template-columns: 1fr; }
+
+  /* Strategy metrics */
+  .strategy-metrics { grid-template-columns: 1fr; }
+
+  /* Candle indicator row */
+  .indicator-row { gap: 10px; }
+
+  /* Table: show fewer columns on very small screens */
+  .data-table .hide-mobile { display: none; }
+
+  .order-status-trail { gap: 0; }
+
+  /* Splash */
+  .splash-logo { width: 170px; }
+  .splash-title { font-size: 1.5rem; }
+}
+
+/* ── Print ────────────────────────────────────────────────── */
+@media print {
+  #sidebar, #topbar, #toast-container, #notification-panel { display: none !important; }
+  #main-content { margin: 0 !important; }
+  #page-content { padding: 0; }
+  .card { box-shadow: none; border: 1px solid #ccc; }
+}
