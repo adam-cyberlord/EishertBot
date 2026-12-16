@@ -4,11 +4,14 @@
    returns an error, functions fall back to DEMO data so the UI
    continues to function in demo mode.
 
-   Base URL is set to the FastAPI backend at port 8000.
-   Override API_BASE in .env or server config for production.
+   Use the local FastAPI port during development and the current origin
+   for deployed frontends served alongside the API.
    ============================================================ */
 
-const API_BASE = 'http://localhost:8000/api';
+const API_ORIGIN = ['localhost', '127.0.0.1'].includes(window.location.hostname)
+  ? 'http://localhost:8000'
+  : window.location.origin;
+const API_BASE = `${API_ORIGIN}/api`;
 let _accessToken = null;
 let _apiAvailable = false;
 
@@ -66,7 +69,7 @@ async function apiPatch(path, body){ return apiFetch(path, { method: 'PATCH', bo
 // ── Health check ──────────────────────────────────────────────
 async function checkBackendHealth() {
   try {
-    const res = await fetch('http://localhost:8000/health', { method: 'GET' });
+    const res = await fetch(`${API_ORIGIN}/health`, { method: 'GET' });
     const data = await res.json();
     _apiAvailable = data.status === 'ok';
     return _apiAvailable;
