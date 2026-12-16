@@ -6,6 +6,7 @@ from __future__ import annotations
 
 from typing import AsyncGenerator
 
+from sqlalchemy.engine import make_url
 from sqlalchemy.ext.asyncio import (
     AsyncSession,
     async_sessionmaker,
@@ -18,8 +19,16 @@ from app.core.logging import get_logger
 
 log = get_logger("database")
 
+
+def _get_async_database_url(database_url: str) -> str:
+    url = make_url(database_url)
+    if url.drivername in {"postgres", "postgresql"}:
+        url = url.set(drivername="postgresql+asyncpg")
+    return url.render_as_string(hide_password=False)
+
+
 engine = create_async_engine(
-    settings.DATABASE_URL,
+    _get_async_database_url(settings.DATABASE_URL),
     echo=settings.DB_ECHO,
     pool_size=settings.DB_POOL_SIZE,
     max_overflow=settings.DB_MAX_OVERFLOW,
